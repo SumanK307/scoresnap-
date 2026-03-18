@@ -41,6 +41,76 @@ const subjectsBySemester: Record<number, string[]> = {
   8: ["Major Project-II", "Seminar", "Industrial Training"],
 };
 
+// Google Drive links: driveLinks[branchCode][semester][resourceType][subjectIndex]
+// Replace "#PASTE_YOUR_DRIVE_LINK" with actual Google Drive sharing links
+const driveLinks: Record<string, Record<number, Record<ResourceType, Record<number, string> & { syllabus?: string }>>> = {
+  CSE: {
+    1: { notes: { 0: "#PASTE_YOUR_DRIVE_LINK", 1: "#PASTE_YOUR_DRIVE_LINK", 2: "#PASTE_YOUR_DRIVE_LINK", 3: "#PASTE_YOUR_DRIVE_LINK", 4: "#PASTE_YOUR_DRIVE_LINK" }, pyq: { 0: "#PASTE_YOUR_DRIVE_LINK", 1: "#PASTE_YOUR_DRIVE_LINK", 2: "#PASTE_YOUR_DRIVE_LINK", 3: "#PASTE_YOUR_DRIVE_LINK", 4: "#PASTE_YOUR_DRIVE_LINK" }, syllabus: { 0: "#PASTE_YOUR_DRIVE_LINK" } },
+    2: { notes: { 0: "#PASTE_YOUR_DRIVE_LINK", 1: "#PASTE_YOUR_DRIVE_LINK", 2: "#PASTE_YOUR_DRIVE_LINK", 3: "#PASTE_YOUR_DRIVE_LINK", 4: "#PASTE_YOUR_DRIVE_LINK" }, pyq: { 0: "#PASTE_YOUR_DRIVE_LINK", 1: "#PASTE_YOUR_DRIVE_LINK", 2: "#PASTE_YOUR_DRIVE_LINK", 3: "#PASTE_YOUR_DRIVE_LINK", 4: "#PASTE_YOUR_DRIVE_LINK" }, syllabus: { 0: "#PASTE_YOUR_DRIVE_LINK" } },
+    3: { notes: { 0: "#PASTE_YOUR_DRIVE_LINK", 1: "#PASTE_YOUR_DRIVE_LINK", 2: "#PASTE_YOUR_DRIVE_LINK", 3: "#PASTE_YOUR_DRIVE_LINK", 4: "#PASTE_YOUR_DRIVE_LINK" }, pyq: { 0: "#PASTE_YOUR_DRIVE_LINK", 1: "#PASTE_YOUR_DRIVE_LINK", 2: "#PASTE_YOUR_DRIVE_LINK", 3: "#PASTE_YOUR_DRIVE_LINK", 4: "#PASTE_YOUR_DRIVE_LINK" }, syllabus: { 0: "#PASTE_YOUR_DRIVE_LINK" } },
+    4: { notes: { 0: "#PASTE_YOUR_DRIVE_LINK", 1: "#PASTE_YOUR_DRIVE_LINK", 2: "#PASTE_YOUR_DRIVE_LINK", 3: "#PASTE_YOUR_DRIVE_LINK", 4: "#PASTE_YOUR_DRIVE_LINK" }, pyq: { 0: "#PASTE_YOUR_DRIVE_LINK", 1: "#PASTE_YOUR_DRIVE_LINK", 2: "#PASTE_YOUR_DRIVE_LINK", 3: "#PASTE_YOUR_DRIVE_LINK", 4: "#PASTE_YOUR_DRIVE_LINK" }, syllabus: { 0: "#PASTE_YOUR_DRIVE_LINK" } },
+    5: { notes: { 0: "#PASTE_YOUR_DRIVE_LINK", 1: "#PASTE_YOUR_DRIVE_LINK", 2: "#PASTE_YOUR_DRIVE_LINK", 3: "#PASTE_YOUR_DRIVE_LINK", 4: "#PASTE_YOUR_DRIVE_LINK" }, pyq: { 0: "#PASTE_YOUR_DRIVE_LINK", 1: "#PASTE_YOUR_DRIVE_LINK", 2: "#PASTE_YOUR_DRIVE_LINK", 3: "#PASTE_YOUR_DRIVE_LINK", 4: "#PASTE_YOUR_DRIVE_LINK" }, syllabus: { 0: "#PASTE_YOUR_DRIVE_LINK" } },
+    6: { notes: { 0: "#PASTE_YOUR_DRIVE_LINK", 1: "#PASTE_YOUR_DRIVE_LINK", 2: "#PASTE_YOUR_DRIVE_LINK", 3: "#PASTE_YOUR_DRIVE_LINK", 4: "#PASTE_YOUR_DRIVE_LINK" }, pyq: { 0: "#PASTE_YOUR_DRIVE_LINK", 1: "#PASTE_YOUR_DRIVE_LINK", 2: "#PASTE_YOUR_DRIVE_LINK", 3: "#PASTE_YOUR_DRIVE_LINK", 4: "#PASTE_YOUR_DRIVE_LINK" }, syllabus: { 0: "#PASTE_YOUR_DRIVE_LINK" } },
+    7: { notes: { 0: "#PASTE_YOUR_DRIVE_LINK", 1: "#PASTE_YOUR_DRIVE_LINK", 2: "#PASTE_YOUR_DRIVE_LINK", 3: "#PASTE_YOUR_DRIVE_LINK", 4: "#PASTE_YOUR_DRIVE_LINK" }, pyq: { 0: "#PASTE_YOUR_DRIVE_LINK", 1: "#PASTE_YOUR_DRIVE_LINK", 2: "#PASTE_YOUR_DRIVE_LINK", 3: "#PASTE_YOUR_DRIVE_LINK", 4: "#PASTE_YOUR_DRIVE_LINK" }, syllabus: { 0: "#PASTE_YOUR_DRIVE_LINK" } },
+    8: { notes: { 0: "#PASTE_YOUR_DRIVE_LINK", 1: "#PASTE_YOUR_DRIVE_LINK", 2: "#PASTE_YOUR_DRIVE_LINK" }, pyq: { 0: "#PASTE_YOUR_DRIVE_LINK", 1: "#PASTE_YOUR_DRIVE_LINK", 2: "#PASTE_YOUR_DRIVE_LINK" }, syllabus: { 0: "#PASTE_YOUR_DRIVE_LINK" } },
+  },
+  AI: {
+    1: { notes: { 0: "#PASTE_YOUR_DRIVE_LINK", 1: "#PASTE_YOUR_DRIVE_LINK", 2: "#PASTE_YOUR_DRIVE_LINK", 3: "#PASTE_YOUR_DRIVE_LINK", 4: "#PASTE_YOUR_DRIVE_LINK" }, pyq: { 0: "#PASTE_YOUR_DRIVE_LINK", 1: "#PASTE_YOUR_DRIVE_LINK", 2: "#PASTE_YOUR_DRIVE_LINK", 3: "#PASTE_YOUR_DRIVE_LINK", 4: "#PASTE_YOUR_DRIVE_LINK" }, syllabus: { 0: "#PASTE_YOUR_DRIVE_LINK" } },
+    2: { notes: { 0: "#PASTE_YOUR_DRIVE_LINK", 1: "#PASTE_YOUR_DRIVE_LINK", 2: "#PASTE_YOUR_DRIVE_LINK", 3: "#PASTE_YOUR_DRIVE_LINK", 4: "#PASTE_YOUR_DRIVE_LINK" }, pyq: { 0: "#PASTE_YOUR_DRIVE_LINK", 1: "#PASTE_YOUR_DRIVE_LINK", 2: "#PASTE_YOUR_DRIVE_LINK", 3: "#PASTE_YOUR_DRIVE_LINK", 4: "#PASTE_YOUR_DRIVE_LINK" }, syllabus: { 0: "#PASTE_YOUR_DRIVE_LINK" } },
+    3: { notes: { 0: "#PASTE_YOUR_DRIVE_LINK", 1: "#PASTE_YOUR_DRIVE_LINK", 2: "#PASTE_YOUR_DRIVE_LINK", 3: "#PASTE_YOUR_DRIVE_LINK", 4: "#PASTE_YOUR_DRIVE_LINK" }, pyq: { 0: "#PASTE_YOUR_DRIVE_LINK", 1: "#PASTE_YOUR_DRIVE_LINK", 2: "#PASTE_YOUR_DRIVE_LINK", 3: "#PASTE_YOUR_DRIVE_LINK", 4: "#PASTE_YOUR_DRIVE_LINK" }, syllabus: { 0: "#PASTE_YOUR_DRIVE_LINK" } },
+    4: { notes: { 0: "#PASTE_YOUR_DRIVE_LINK", 1: "#PASTE_YOUR_DRIVE_LINK", 2: "#PASTE_YOUR_DRIVE_LINK", 3: "#PASTE_YOUR_DRIVE_LINK", 4: "#PASTE_YOUR_DRIVE_LINK" }, pyq: { 0: "#PASTE_YOUR_DRIVE_LINK", 1: "#PASTE_YOUR_DRIVE_LINK", 2: "#PASTE_YOUR_DRIVE_LINK", 3: "#PASTE_YOUR_DRIVE_LINK", 4: "#PASTE_YOUR_DRIVE_LINK" }, syllabus: { 0: "#PASTE_YOUR_DRIVE_LINK" } },
+    5: { notes: { 0: "#PASTE_YOUR_DRIVE_LINK", 1: "#PASTE_YOUR_DRIVE_LINK", 2: "#PASTE_YOUR_DRIVE_LINK", 3: "#PASTE_YOUR_DRIVE_LINK", 4: "#PASTE_YOUR_DRIVE_LINK" }, pyq: { 0: "#PASTE_YOUR_DRIVE_LINK", 1: "#PASTE_YOUR_DRIVE_LINK", 2: "#PASTE_YOUR_DRIVE_LINK", 3: "#PASTE_YOUR_DRIVE_LINK", 4: "#PASTE_YOUR_DRIVE_LINK" }, syllabus: { 0: "#PASTE_YOUR_DRIVE_LINK" } },
+    6: { notes: { 0: "#PASTE_YOUR_DRIVE_LINK", 1: "#PASTE_YOUR_DRIVE_LINK", 2: "#PASTE_YOUR_DRIVE_LINK", 3: "#PASTE_YOUR_DRIVE_LINK", 4: "#PASTE_YOUR_DRIVE_LINK" }, pyq: { 0: "#PASTE_YOUR_DRIVE_LINK", 1: "#PASTE_YOUR_DRIVE_LINK", 2: "#PASTE_YOUR_DRIVE_LINK", 3: "#PASTE_YOUR_DRIVE_LINK", 4: "#PASTE_YOUR_DRIVE_LINK" }, syllabus: { 0: "#PASTE_YOUR_DRIVE_LINK" } },
+    7: { notes: { 0: "#PASTE_YOUR_DRIVE_LINK", 1: "#PASTE_YOUR_DRIVE_LINK", 2: "#PASTE_YOUR_DRIVE_LINK", 3: "#PASTE_YOUR_DRIVE_LINK", 4: "#PASTE_YOUR_DRIVE_LINK" }, pyq: { 0: "#PASTE_YOUR_DRIVE_LINK", 1: "#PASTE_YOUR_DRIVE_LINK", 2: "#PASTE_YOUR_DRIVE_LINK", 3: "#PASTE_YOUR_DRIVE_LINK", 4: "#PASTE_YOUR_DRIVE_LINK" }, syllabus: { 0: "#PASTE_YOUR_DRIVE_LINK" } },
+    8: { notes: { 0: "#PASTE_YOUR_DRIVE_LINK", 1: "#PASTE_YOUR_DRIVE_LINK", 2: "#PASTE_YOUR_DRIVE_LINK" }, pyq: { 0: "#PASTE_YOUR_DRIVE_LINK", 1: "#PASTE_YOUR_DRIVE_LINK", 2: "#PASTE_YOUR_DRIVE_LINK" }, syllabus: { 0: "#PASTE_YOUR_DRIVE_LINK" } },
+  },
+  IT: {
+    1: { notes: { 0: "#PASTE_YOUR_DRIVE_LINK", 1: "#PASTE_YOUR_DRIVE_LINK", 2: "#PASTE_YOUR_DRIVE_LINK", 3: "#PASTE_YOUR_DRIVE_LINK", 4: "#PASTE_YOUR_DRIVE_LINK" }, pyq: { 0: "#PASTE_YOUR_DRIVE_LINK", 1: "#PASTE_YOUR_DRIVE_LINK", 2: "#PASTE_YOUR_DRIVE_LINK", 3: "#PASTE_YOUR_DRIVE_LINK", 4: "#PASTE_YOUR_DRIVE_LINK" }, syllabus: { 0: "#PASTE_YOUR_DRIVE_LINK" } },
+    2: { notes: { 0: "#PASTE_YOUR_DRIVE_LINK", 1: "#PASTE_YOUR_DRIVE_LINK", 2: "#PASTE_YOUR_DRIVE_LINK", 3: "#PASTE_YOUR_DRIVE_LINK", 4: "#PASTE_YOUR_DRIVE_LINK" }, pyq: { 0: "#PASTE_YOUR_DRIVE_LINK", 1: "#PASTE_YOUR_DRIVE_LINK", 2: "#PASTE_YOUR_DRIVE_LINK", 3: "#PASTE_YOUR_DRIVE_LINK", 4: "#PASTE_YOUR_DRIVE_LINK" }, syllabus: { 0: "#PASTE_YOUR_DRIVE_LINK" } },
+    3: { notes: { 0: "#PASTE_YOUR_DRIVE_LINK", 1: "#PASTE_YOUR_DRIVE_LINK", 2: "#PASTE_YOUR_DRIVE_LINK", 3: "#PASTE_YOUR_DRIVE_LINK", 4: "#PASTE_YOUR_DRIVE_LINK" }, pyq: { 0: "#PASTE_YOUR_DRIVE_LINK", 1: "#PASTE_YOUR_DRIVE_LINK", 2: "#PASTE_YOUR_DRIVE_LINK", 3: "#PASTE_YOUR_DRIVE_LINK", 4: "#PASTE_YOUR_DRIVE_LINK" }, syllabus: { 0: "#PASTE_YOUR_DRIVE_LINK" } },
+    4: { notes: { 0: "#PASTE_YOUR_DRIVE_LINK", 1: "#PASTE_YOUR_DRIVE_LINK", 2: "#PASTE_YOUR_DRIVE_LINK", 3: "#PASTE_YOUR_DRIVE_LINK", 4: "#PASTE_YOUR_DRIVE_LINK" }, pyq: { 0: "#PASTE_YOUR_DRIVE_LINK", 1: "#PASTE_YOUR_DRIVE_LINK", 2: "#PASTE_YOUR_DRIVE_LINK", 3: "#PASTE_YOUR_DRIVE_LINK", 4: "#PASTE_YOUR_DRIVE_LINK" }, syllabus: { 0: "#PASTE_YOUR_DRIVE_LINK" } },
+    5: { notes: { 0: "#PASTE_YOUR_DRIVE_LINK", 1: "#PASTE_YOUR_DRIVE_LINK", 2: "#PASTE_YOUR_DRIVE_LINK", 3: "#PASTE_YOUR_DRIVE_LINK", 4: "#PASTE_YOUR_DRIVE_LINK" }, pyq: { 0: "#PASTE_YOUR_DRIVE_LINK", 1: "#PASTE_YOUR_DRIVE_LINK", 2: "#PASTE_YOUR_DRIVE_LINK", 3: "#PASTE_YOUR_DRIVE_LINK", 4: "#PASTE_YOUR_DRIVE_LINK" }, syllabus: { 0: "#PASTE_YOUR_DRIVE_LINK" } },
+    6: { notes: { 0: "#PASTE_YOUR_DRIVE_LINK", 1: "#PASTE_YOUR_DRIVE_LINK", 2: "#PASTE_YOUR_DRIVE_LINK", 3: "#PASTE_YOUR_DRIVE_LINK", 4: "#PASTE_YOUR_DRIVE_LINK" }, pyq: { 0: "#PASTE_YOUR_DRIVE_LINK", 1: "#PASTE_YOUR_DRIVE_LINK", 2: "#PASTE_YOUR_DRIVE_LINK", 3: "#PASTE_YOUR_DRIVE_LINK", 4: "#PASTE_YOUR_DRIVE_LINK" }, syllabus: { 0: "#PASTE_YOUR_DRIVE_LINK" } },
+    7: { notes: { 0: "#PASTE_YOUR_DRIVE_LINK", 1: "#PASTE_YOUR_DRIVE_LINK", 2: "#PASTE_YOUR_DRIVE_LINK", 3: "#PASTE_YOUR_DRIVE_LINK", 4: "#PASTE_YOUR_DRIVE_LINK" }, pyq: { 0: "#PASTE_YOUR_DRIVE_LINK", 1: "#PASTE_YOUR_DRIVE_LINK", 2: "#PASTE_YOUR_DRIVE_LINK", 3: "#PASTE_YOUR_DRIVE_LINK", 4: "#PASTE_YOUR_DRIVE_LINK" }, syllabus: { 0: "#PASTE_YOUR_DRIVE_LINK" } },
+    8: { notes: { 0: "#PASTE_YOUR_DRIVE_LINK", 1: "#PASTE_YOUR_DRIVE_LINK", 2: "#PASTE_YOUR_DRIVE_LINK" }, pyq: { 0: "#PASTE_YOUR_DRIVE_LINK", 1: "#PASTE_YOUR_DRIVE_LINK", 2: "#PASTE_YOUR_DRIVE_LINK" }, syllabus: { 0: "#PASTE_YOUR_DRIVE_LINK" } },
+  },
+  CE: {
+    1: { notes: { 0: "#PASTE_YOUR_DRIVE_LINK", 1: "#PASTE_YOUR_DRIVE_LINK", 2: "#PASTE_YOUR_DRIVE_LINK", 3: "#PASTE_YOUR_DRIVE_LINK", 4: "#PASTE_YOUR_DRIVE_LINK" }, pyq: { 0: "#PASTE_YOUR_DRIVE_LINK", 1: "#PASTE_YOUR_DRIVE_LINK", 2: "#PASTE_YOUR_DRIVE_LINK", 3: "#PASTE_YOUR_DRIVE_LINK", 4: "#PASTE_YOUR_DRIVE_LINK" }, syllabus: { 0: "#PASTE_YOUR_DRIVE_LINK" } },
+    2: { notes: { 0: "#PASTE_YOUR_DRIVE_LINK", 1: "#PASTE_YOUR_DRIVE_LINK", 2: "#PASTE_YOUR_DRIVE_LINK", 3: "#PASTE_YOUR_DRIVE_LINK", 4: "#PASTE_YOUR_DRIVE_LINK" }, pyq: { 0: "#PASTE_YOUR_DRIVE_LINK", 1: "#PASTE_YOUR_DRIVE_LINK", 2: "#PASTE_YOUR_DRIVE_LINK", 3: "#PASTE_YOUR_DRIVE_LINK", 4: "#PASTE_YOUR_DRIVE_LINK" }, syllabus: { 0: "#PASTE_YOUR_DRIVE_LINK" } },
+    3: { notes: { 0: "#PASTE_YOUR_DRIVE_LINK", 1: "#PASTE_YOUR_DRIVE_LINK", 2: "#PASTE_YOUR_DRIVE_LINK", 3: "#PASTE_YOUR_DRIVE_LINK", 4: "#PASTE_YOUR_DRIVE_LINK" }, pyq: { 0: "#PASTE_YOUR_DRIVE_LINK", 1: "#PASTE_YOUR_DRIVE_LINK", 2: "#PASTE_YOUR_DRIVE_LINK", 3: "#PASTE_YOUR_DRIVE_LINK", 4: "#PASTE_YOUR_DRIVE_LINK" }, syllabus: { 0: "#PASTE_YOUR_DRIVE_LINK" } },
+    4: { notes: { 0: "#PASTE_YOUR_DRIVE_LINK", 1: "#PASTE_YOUR_DRIVE_LINK", 2: "#PASTE_YOUR_DRIVE_LINK", 3: "#PASTE_YOUR_DRIVE_LINK", 4: "#PASTE_YOUR_DRIVE_LINK" }, pyq: { 0: "#PASTE_YOUR_DRIVE_LINK", 1: "#PASTE_YOUR_DRIVE_LINK", 2: "#PASTE_YOUR_DRIVE_LINK", 3: "#PASTE_YOUR_DRIVE_LINK", 4: "#PASTE_YOUR_DRIVE_LINK" }, syllabus: { 0: "#PASTE_YOUR_DRIVE_LINK" } },
+    5: { notes: { 0: "#PASTE_YOUR_DRIVE_LINK", 1: "#PASTE_YOUR_DRIVE_LINK", 2: "#PASTE_YOUR_DRIVE_LINK", 3: "#PASTE_YOUR_DRIVE_LINK", 4: "#PASTE_YOUR_DRIVE_LINK" }, pyq: { 0: "#PASTE_YOUR_DRIVE_LINK", 1: "#PASTE_YOUR_DRIVE_LINK", 2: "#PASTE_YOUR_DRIVE_LINK", 3: "#PASTE_YOUR_DRIVE_LINK", 4: "#PASTE_YOUR_DRIVE_LINK" }, syllabus: { 0: "#PASTE_YOUR_DRIVE_LINK" } },
+    6: { notes: { 0: "#PASTE_YOUR_DRIVE_LINK", 1: "#PASTE_YOUR_DRIVE_LINK", 2: "#PASTE_YOUR_DRIVE_LINK", 3: "#PASTE_YOUR_DRIVE_LINK", 4: "#PASTE_YOUR_DRIVE_LINK" }, pyq: { 0: "#PASTE_YOUR_DRIVE_LINK", 1: "#PASTE_YOUR_DRIVE_LINK", 2: "#PASTE_YOUR_DRIVE_LINK", 3: "#PASTE_YOUR_DRIVE_LINK", 4: "#PASTE_YOUR_DRIVE_LINK" }, syllabus: { 0: "#PASTE_YOUR_DRIVE_LINK" } },
+    7: { notes: { 0: "#PASTE_YOUR_DRIVE_LINK", 1: "#PASTE_YOUR_DRIVE_LINK", 2: "#PASTE_YOUR_DRIVE_LINK", 3: "#PASTE_YOUR_DRIVE_LINK", 4: "#PASTE_YOUR_DRIVE_LINK" }, pyq: { 0: "#PASTE_YOUR_DRIVE_LINK", 1: "#PASTE_YOUR_DRIVE_LINK", 2: "#PASTE_YOUR_DRIVE_LINK", 3: "#PASTE_YOUR_DRIVE_LINK", 4: "#PASTE_YOUR_DRIVE_LINK" }, syllabus: { 0: "#PASTE_YOUR_DRIVE_LINK" } },
+    8: { notes: { 0: "#PASTE_YOUR_DRIVE_LINK", 1: "#PASTE_YOUR_DRIVE_LINK", 2: "#PASTE_YOUR_DRIVE_LINK" }, pyq: { 0: "#PASTE_YOUR_DRIVE_LINK", 1: "#PASTE_YOUR_DRIVE_LINK", 2: "#PASTE_YOUR_DRIVE_LINK" }, syllabus: { 0: "#PASTE_YOUR_DRIVE_LINK" } },
+  },
+  EE: {
+    1: { notes: { 0: "#PASTE_YOUR_DRIVE_LINK", 1: "#PASTE_YOUR_DRIVE_LINK", 2: "#PASTE_YOUR_DRIVE_LINK", 3: "#PASTE_YOUR_DRIVE_LINK", 4: "#PASTE_YOUR_DRIVE_LINK" }, pyq: { 0: "#PASTE_YOUR_DRIVE_LINK", 1: "#PASTE_YOUR_DRIVE_LINK", 2: "#PASTE_YOUR_DRIVE_LINK", 3: "#PASTE_YOUR_DRIVE_LINK", 4: "#PASTE_YOUR_DRIVE_LINK" }, syllabus: { 0: "#PASTE_YOUR_DRIVE_LINK" } },
+    2: { notes: { 0: "#PASTE_YOUR_DRIVE_LINK", 1: "#PASTE_YOUR_DRIVE_LINK", 2: "#PASTE_YOUR_DRIVE_LINK", 3: "#PASTE_YOUR_DRIVE_LINK", 4: "#PASTE_YOUR_DRIVE_LINK" }, pyq: { 0: "#PASTE_YOUR_DRIVE_LINK", 1: "#PASTE_YOUR_DRIVE_LINK", 2: "#PASTE_YOUR_DRIVE_LINK", 3: "#PASTE_YOUR_DRIVE_LINK", 4: "#PASTE_YOUR_DRIVE_LINK" }, syllabus: { 0: "#PASTE_YOUR_DRIVE_LINK" } },
+    3: { notes: { 0: "#PASTE_YOUR_DRIVE_LINK", 1: "#PASTE_YOUR_DRIVE_LINK", 2: "#PASTE_YOUR_DRIVE_LINK", 3: "#PASTE_YOUR_DRIVE_LINK", 4: "#PASTE_YOUR_DRIVE_LINK" }, pyq: { 0: "#PASTE_YOUR_DRIVE_LINK", 1: "#PASTE_YOUR_DRIVE_LINK", 2: "#PASTE_YOUR_DRIVE_LINK", 3: "#PASTE_YOUR_DRIVE_LINK", 4: "#PASTE_YOUR_DRIVE_LINK" }, syllabus: { 0: "#PASTE_YOUR_DRIVE_LINK" } },
+    4: { notes: { 0: "#PASTE_YOUR_DRIVE_LINK", 1: "#PASTE_YOUR_DRIVE_LINK", 2: "#PASTE_YOUR_DRIVE_LINK", 3: "#PASTE_YOUR_DRIVE_LINK", 4: "#PASTE_YOUR_DRIVE_LINK" }, pyq: { 0: "#PASTE_YOUR_DRIVE_LINK", 1: "#PASTE_YOUR_DRIVE_LINK", 2: "#PASTE_YOUR_DRIVE_LINK", 3: "#PASTE_YOUR_DRIVE_LINK", 4: "#PASTE_YOUR_DRIVE_LINK" }, syllabus: { 0: "#PASTE_YOUR_DRIVE_LINK" } },
+    5: { notes: { 0: "#PASTE_YOUR_DRIVE_LINK", 1: "#PASTE_YOUR_DRIVE_LINK", 2: "#PASTE_YOUR_DRIVE_LINK", 3: "#PASTE_YOUR_DRIVE_LINK", 4: "#PASTE_YOUR_DRIVE_LINK" }, pyq: { 0: "#PASTE_YOUR_DRIVE_LINK", 1: "#PASTE_YOUR_DRIVE_LINK", 2: "#PASTE_YOUR_DRIVE_LINK", 3: "#PASTE_YOUR_DRIVE_LINK", 4: "#PASTE_YOUR_DRIVE_LINK" }, syllabus: { 0: "#PASTE_YOUR_DRIVE_LINK" } },
+    6: { notes: { 0: "#PASTE_YOUR_DRIVE_LINK", 1: "#PASTE_YOUR_DRIVE_LINK", 2: "#PASTE_YOUR_DRIVE_LINK", 3: "#PASTE_YOUR_DRIVE_LINK", 4: "#PASTE_YOUR_DRIVE_LINK" }, pyq: { 0: "#PASTE_YOUR_DRIVE_LINK", 1: "#PASTE_YOUR_DRIVE_LINK", 2: "#PASTE_YOUR_DRIVE_LINK", 3: "#PASTE_YOUR_DRIVE_LINK", 4: "#PASTE_YOUR_DRIVE_LINK" }, syllabus: { 0: "#PASTE_YOUR_DRIVE_LINK" } },
+    7: { notes: { 0: "#PASTE_YOUR_DRIVE_LINK", 1: "#PASTE_YOUR_DRIVE_LINK", 2: "#PASTE_YOUR_DRIVE_LINK", 3: "#PASTE_YOUR_DRIVE_LINK", 4: "#PASTE_YOUR_DRIVE_LINK" }, pyq: { 0: "#PASTE_YOUR_DRIVE_LINK", 1: "#PASTE_YOUR_DRIVE_LINK", 2: "#PASTE_YOUR_DRIVE_LINK", 3: "#PASTE_YOUR_DRIVE_LINK", 4: "#PASTE_YOUR_DRIVE_LINK" }, syllabus: { 0: "#PASTE_YOUR_DRIVE_LINK" } },
+    8: { notes: { 0: "#PASTE_YOUR_DRIVE_LINK", 1: "#PASTE_YOUR_DRIVE_LINK", 2: "#PASTE_YOUR_DRIVE_LINK" }, pyq: { 0: "#PASTE_YOUR_DRIVE_LINK", 1: "#PASTE_YOUR_DRIVE_LINK", 2: "#PASTE_YOUR_DRIVE_LINK" }, syllabus: { 0: "#PASTE_YOUR_DRIVE_LINK" } },
+  },
+  ME: {
+    1: { notes: { 0: "#PASTE_YOUR_DRIVE_LINK", 1: "#PASTE_YOUR_DRIVE_LINK", 2: "#PASTE_YOUR_DRIVE_LINK", 3: "#PASTE_YOUR_DRIVE_LINK", 4: "#PASTE_YOUR_DRIVE_LINK" }, pyq: { 0: "#PASTE_YOUR_DRIVE_LINK", 1: "#PASTE_YOUR_DRIVE_LINK", 2: "#PASTE_YOUR_DRIVE_LINK", 3: "#PASTE_YOUR_DRIVE_LINK", 4: "#PASTE_YOUR_DRIVE_LINK" }, syllabus: { 0: "#PASTE_YOUR_DRIVE_LINK" } },
+    2: { notes: { 0: "#PASTE_YOUR_DRIVE_LINK", 1: "#PASTE_YOUR_DRIVE_LINK", 2: "#PASTE_YOUR_DRIVE_LINK", 3: "#PASTE_YOUR_DRIVE_LINK", 4: "#PASTE_YOUR_DRIVE_LINK" }, pyq: { 0: "#PASTE_YOUR_DRIVE_LINK", 1: "#PASTE_YOUR_DRIVE_LINK", 2: "#PASTE_YOUR_DRIVE_LINK", 3: "#PASTE_YOUR_DRIVE_LINK", 4: "#PASTE_YOUR_DRIVE_LINK" }, syllabus: { 0: "#PASTE_YOUR_DRIVE_LINK" } },
+    3: { notes: { 0: "#PASTE_YOUR_DRIVE_LINK", 1: "#PASTE_YOUR_DRIVE_LINK", 2: "#PASTE_YOUR_DRIVE_LINK", 3: "#PASTE_YOUR_DRIVE_LINK", 4: "#PASTE_YOUR_DRIVE_LINK" }, pyq: { 0: "#PASTE_YOUR_DRIVE_LINK", 1: "#PASTE_YOUR_DRIVE_LINK", 2: "#PASTE_YOUR_DRIVE_LINK", 3: "#PASTE_YOUR_DRIVE_LINK", 4: "#PASTE_YOUR_DRIVE_LINK" }, syllabus: { 0: "#PASTE_YOUR_DRIVE_LINK" } },
+    4: { notes: { 0: "#PASTE_YOUR_DRIVE_LINK", 1: "#PASTE_YOUR_DRIVE_LINK", 2: "#PASTE_YOUR_DRIVE_LINK", 3: "#PASTE_YOUR_DRIVE_LINK", 4: "#PASTE_YOUR_DRIVE_LINK" }, pyq: { 0: "#PASTE_YOUR_DRIVE_LINK", 1: "#PASTE_YOUR_DRIVE_LINK", 2: "#PASTE_YOUR_DRIVE_LINK", 3: "#PASTE_YOUR_DRIVE_LINK", 4: "#PASTE_YOUR_DRIVE_LINK" }, syllabus: { 0: "#PASTE_YOUR_DRIVE_LINK" } },
+    5: { notes: { 0: "#PASTE_YOUR_DRIVE_LINK", 1: "#PASTE_YOUR_DRIVE_LINK", 2: "#PASTE_YOUR_DRIVE_LINK", 3: "#PASTE_YOUR_DRIVE_LINK", 4: "#PASTE_YOUR_DRIVE_LINK" }, pyq: { 0: "#PASTE_YOUR_DRIVE_LINK", 1: "#PASTE_YOUR_DRIVE_LINK", 2: "#PASTE_YOUR_DRIVE_LINK", 3: "#PASTE_YOUR_DRIVE_LINK", 4: "#PASTE_YOUR_DRIVE_LINK" }, syllabus: { 0: "#PASTE_YOUR_DRIVE_LINK" } },
+    6: { notes: { 0: "#PASTE_YOUR_DRIVE_LINK", 1: "#PASTE_YOUR_DRIVE_LINK", 2: "#PASTE_YOUR_DRIVE_LINK", 3: "#PASTE_YOUR_DRIVE_LINK", 4: "#PASTE_YOUR_DRIVE_LINK" }, pyq: { 0: "#PASTE_YOUR_DRIVE_LINK", 1: "#PASTE_YOUR_DRIVE_LINK", 2: "#PASTE_YOUR_DRIVE_LINK", 3: "#PASTE_YOUR_DRIVE_LINK", 4: "#PASTE_YOUR_DRIVE_LINK" }, syllabus: { 0: "#PASTE_YOUR_DRIVE_LINK" } },
+    7: { notes: { 0: "#PASTE_YOUR_DRIVE_LINK", 1: "#PASTE_YOUR_DRIVE_LINK", 2: "#PASTE_YOUR_DRIVE_LINK", 3: "#PASTE_YOUR_DRIVE_LINK", 4: "#PASTE_YOUR_DRIVE_LINK" }, pyq: { 0: "#PASTE_YOUR_DRIVE_LINK", 1: "#PASTE_YOUR_DRIVE_LINK", 2: "#PASTE_YOUR_DRIVE_LINK", 3: "#PASTE_YOUR_DRIVE_LINK", 4: "#PASTE_YOUR_DRIVE_LINK" }, syllabus: { 0: "#PASTE_YOUR_DRIVE_LINK" } },
+    8: { notes: { 0: "#PASTE_YOUR_DRIVE_LINK", 1: "#PASTE_YOUR_DRIVE_LINK", 2: "#PASTE_YOUR_DRIVE_LINK" }, pyq: { 0: "#PASTE_YOUR_DRIVE_LINK", 1: "#PASTE_YOUR_DRIVE_LINK", 2: "#PASTE_YOUR_DRIVE_LINK" }, syllabus: { 0: "#PASTE_YOUR_DRIVE_LINK" } },
+  },
+};
+
+// Helper to get a drive link
+const getDriveLink = (branchCode: string, semester: number, type: ResourceType, subjectIndex: number = 0): string => {
+  return driveLinks[branchCode]?.[semester]?.[type]?.[subjectIndex] || "#PASTE_YOUR_DRIVE_LINK";
+};
+
 const slideIn = {
   initial: { opacity: 0, x: 20 },
   animate: { opacity: 1, x: 0 },
@@ -171,10 +241,15 @@ const ResourcesPage = () => {
                     <p className="mt-2 text-sm text-muted-foreground font-body">
                       Download the complete syllabus for this semester.
                     </p>
-                    <button className="mt-6 inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-primary text-primary-foreground font-semibold text-sm active:scale-95 transition-all duration-200">
+                    <a
+                      href={getDriveLink(selectedBranch.code, selectedSemester, "syllabus")}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mt-6 inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-primary text-primary-foreground font-semibold text-sm active:scale-95 transition-all duration-200"
+                    >
                       <Download className="h-4 w-4" />
                       Download Syllabus
-                    </button>
+                    </a>
                   </div>
                 ) : (
                   <div className="space-y-3">
@@ -193,10 +268,15 @@ const ResourcesPage = () => {
                           </div>
                           <span className="font-medium text-foreground text-sm">{subject}</span>
                         </div>
-                        <button className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-primary text-primary-foreground text-xs font-semibold active:scale-95 transition-all duration-200">
+                        <a
+                          href={getDriveLink(selectedBranch.code, selectedSemester, selectedType, i)}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-primary text-primary-foreground text-xs font-semibold active:scale-95 transition-all duration-200"
+                        >
                           <Download className="h-3.5 w-3.5" />
                           Download
-                        </button>
+                        </a>
                       </div>
                     ))}
                   </div>
