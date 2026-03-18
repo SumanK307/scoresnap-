@@ -268,10 +268,15 @@ const ResourcesPage = () => {
                           </div>
                           <span className="font-medium text-foreground text-sm">{subject}</span>
                         </div>
-                        <button className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-primary text-primary-foreground text-xs font-semibold active:scale-95 transition-all duration-200">
+                        <a
+                          href={getDriveLink(selectedBranch.code, selectedSemester, selectedType, i)}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-primary text-primary-foreground text-xs font-semibold active:scale-95 transition-all duration-200"
+                        >
                           <Download className="h-3.5 w-3.5" />
                           Download
-                        </button>
+                        </a>
                       </div>
                     ))}
                   </div>
