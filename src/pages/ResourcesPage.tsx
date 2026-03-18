@@ -241,10 +241,15 @@ const ResourcesPage = () => {
                     <p className="mt-2 text-sm text-muted-foreground font-body">
                       Download the complete syllabus for this semester.
                     </p>
-                    <button className="mt-6 inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-primary text-primary-foreground font-semibold text-sm active:scale-95 transition-all duration-200">
+                    <a
+                      href={getDriveLink(selectedBranch.code, selectedSemester, "syllabus")}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mt-6 inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-primary text-primary-foreground font-semibold text-sm active:scale-95 transition-all duration-200"
+                    >
                       <Download className="h-4 w-4" />
                       Download Syllabus
-                    </button>
+                    </a>
                   </div>
                 ) : (
                   <div className="space-y-3">
