@@ -1,6 +1,8 @@
 import { useState } from "react";
-import { Link, useLocation } from "react-router-dom";
-import { Menu, X, Zap } from "lucide-react";
+import { Link, useLocation, useNavigate } from "react-router-dom";
+import { Menu, X, Zap, LogOut, User } from "lucide-react";
+import { useAuth } from "@/contexts/AuthContext";
+import { Button } from "@/components/ui/button";
 
 const navItems = [
   { label: "Home", href: "/#home" },
@@ -12,6 +14,8 @@ const navItems = [
 const Navbar = () => {
   const [open, setOpen] = useState(false);
   const location = useLocation();
+  const navigate = useNavigate();
+  const { currentUser, logout } = useAuth();
 
   const handleClick = (href: string) => {
     setOpen(false);
@@ -23,6 +27,12 @@ const Navbar = () => {
       }
       document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
     }
+  };
+
+  const handleLogout = () => {
+    setOpen(false);
+    logout();
+    navigate("/login");
   };
 
   return (
@@ -43,6 +53,17 @@ const Navbar = () => {
             {item.label}
           </button>
         ))}
+        {currentUser && (
+          <div className="flex items-center gap-2 ml-3 pl-3 border-l border-border">
+            <span className="flex items-center gap-1.5 text-sm font-medium text-foreground">
+              <User className="h-4 w-4 text-primary" />
+              {currentUser.name.split(" ")[0]}
+            </span>
+            <Button variant="ghost" size="sm" onClick={handleLogout} className="text-muted-foreground hover:text-destructive">
+              <LogOut className="h-4 w-4" />
+            </Button>
+          </div>
+        )}
       </div>
 
       {/* Mobile toggle */}
@@ -65,6 +86,17 @@ const Navbar = () => {
               {item.label}
             </button>
           ))}
+          {currentUser && (
+            <div className="border-t border-border px-6 py-3 flex items-center justify-between">
+              <span className="flex items-center gap-1.5 text-sm font-medium text-foreground">
+                <User className="h-4 w-4 text-primary" />
+                {currentUser.name}
+              </span>
+              <Button variant="ghost" size="sm" onClick={handleLogout} className="text-muted-foreground hover:text-destructive">
+                <LogOut className="h-4 w-4 mr-1" /> Logout
+              </Button>
+            </div>
+          )}
         </div>
       )}
     </nav>
