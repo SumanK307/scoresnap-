@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
-import { CheckCircle, Users } from "lucide-react";
+import { CheckCircle, Users, CalendarDays, ClipboardList, GraduationCap } from "lucide-react";
+import { Button } from "@/components/ui/button";
 
 const benefits = [
   "Easy access to organized notes",
@@ -8,6 +9,30 @@ const benefits = [
   "SGPA & CGPA calculators",
   "Saves hours of searching",
   "100% free for all students",
+];
+
+const academicLinks = [
+  {
+    title: "Exam Time Table",
+    description: "Check your latest exam schedule and plan accordingly.",
+    buttonText: "View Time Table",
+    url: "https://rtu.ac.in/index/viewdata.php?page=Time-Table-BTech--B-Arch16",
+    icon: ClipboardList,
+  },
+  {
+    title: "Academic Calendar",
+    description: "Stay updated with semester events and important dates.",
+    buttonText: "View Calendar",
+    url: "https://rtu.ac.in/index/viewdata.php?page=Academic-Calendar1",
+    icon: CalendarDays,
+  },
+  {
+    title: "RTU Results",
+    description: "Check your Rajasthan Technical University results easily.",
+    buttonText: "View Results",
+    url: "https://rtu.sumsraj.com/Exam/Report/DownloadGradesheet.aspx",
+    icon: GraduationCap,
+  },
 ];
 
 const AboutSection = () => {
@@ -47,6 +72,42 @@ const AboutSection = () => {
                 </div>
               ))}
             </div>
+          </div>
+        </motion.div>
+
+        {/* Useful Academic Links */}
+        <motion.div
+          className="mt-20"
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.5, ease: [0.4, 0, 0.2, 1] }}
+        >
+          <h3 className="text-2xl sm:text-3xl font-bold tracking-tight text-foreground">
+            Useful Academic Links
+          </h3>
+          <p className="mt-3 text-muted-foreground font-body leading-relaxed max-w-3xl">
+            ScoreSnap helps students stay updated with important academic resources. Access essential links like exam schedules, academic calendar, and results directly from here.
+          </p>
+
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 mt-8">
+            {academicLinks.map((link) => (
+              <div
+                key={link.title}
+                className="bg-card rounded-2xl shadow-card p-6 flex flex-col items-start gap-4 hover:shadow-lg transition-shadow"
+              >
+                <div className="h-12 w-12 rounded-xl bg-primary/10 flex items-center justify-center">
+                  <link.icon className="h-6 w-6 text-primary" />
+                </div>
+                <h4 className="text-lg font-semibold text-foreground">{link.title}</h4>
+                <p className="text-sm text-muted-foreground font-body leading-relaxed">{link.description}</p>
+                <Button asChild className="mt-auto">
+                  <a href={link.url} target="_blank" rel="noopener noreferrer">
+                    {link.buttonText}
+                  </a>
+                </Button>
+              </div>
+            ))}
           </div>
         </motion.div>
       </div>

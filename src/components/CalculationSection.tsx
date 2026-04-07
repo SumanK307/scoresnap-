@@ -5,12 +5,12 @@ const calculators = [
   {
     title: "SGPA Calculator",
     desc: "Calculate your Semester Grade Point Average quickly and accurately.",
-    link: "#", // Will be updated with actual link
+    link: "https://sumank307.github.io/SGPA/", 
   },
   {
     title: "CGPA Calculator",
     desc: "Compute your Cumulative Grade Point Average across all semesters.",
-    link: "#", // Will be updated with actual link
+    link: "https://sumank307.github.io/CGPA/", 
   },
 ];
 
